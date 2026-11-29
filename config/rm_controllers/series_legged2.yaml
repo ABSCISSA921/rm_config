@@ -164,8 +164,14 @@ controllers:
     jump:
       enabled: true
       cooldown: 2.0
+
+      # Jump leg-length targets [m], measured from the virtual hip to the wheel center.
+      preload_length: 0.12 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
+      thrust_length: 0.25  # DRIVE extension cutoff; axial thrust uses a force profile.
+      tuck_length: 0.12    # AIRBORNE tuck target, independent of PRELOAD.
+      air_extend: 0.25     # AIRBORNE extension target before landing.
+
       thrust_force: 350.0
-      thrust_length: 0.25
       drive_kp: 28.0
       drive_kd: 3.5
       drive_pitch_target: 0.08
@@ -173,8 +179,6 @@ controllers:
       theta_eq_launch_max: 0.11
       preload_tilt_wait_max: 0.8
       cone_exit_angle: 0.27
-      tuck_length: 0.12
-      air_extend: 0.25
       air_extend_start: 0.135
       air_extend_time: 0.17
       air_kp: 850.0
