@@ -126,7 +126,8 @@ controllers:
       yaw_accel_gate_low: 2.0 # rad/s^2, rejects spin-up/down tangential accel.
       yaw_accel_gate_high: 5.0 # rad/s^2.
       yaw_accel_filter_tau: 0.02 # s, causal LPF for yaw angular acceleration.
-      centripetal_radius_x: 0.105 # m, overrides TF imu_position_base.x; comment out or set 0.15962 to compare.
+      centripetal_radius_x: 0.105 # m, x radius used for centripetal compensation.
+      # centripetal_radius_x: 0.15962 # m, TF base_link -> base_imu x; use instead of the line above.
     velocity_estimator:
       velocity_process_density: 0.02 # Velocity diffusion q_v, m^2/s^3; Qvv += q_v*dt.
       jerk_density: 10.0 # White jerk spectral density, m^2/s^5.
@@ -149,7 +150,7 @@ controllers:
     max_odom_vel: 10.0
     timeout: 0.1
     raw_yaw_feedforward_k: -0.15
-    pid_follow: { p: 1.75, i: 0, d: 0.3, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true }
+    pid_follow: { p: 3.0, i: 0, d: 0.5, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true }
     pid_block_error: { p: 0, i: 0, d: 0.0, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true }
     twist_covariance_diagonal: [ 0.001, 0.001, 0.001, 0.001, 0.001, 0.001 ]
 
@@ -195,7 +196,7 @@ controllers:
     # X10 retains wheel-midpoint s/v. Q_s/Q_v below weight base_link outputs through C_B.
     # Remaining weights regulate yaw, virtual-leg internal modes and body pitch.
     # U4: Tw_L,Tw_R,Tp_L,Tp_R (Nm).
-    q: [3400.0, 18000.0, 5280.0, 512.0, 55000.0, 1112.0,55000.0, 1112.0, 210000.0, 30.0]
+    q: [3400.0, 18000.0, 52800.0, 5120.0, 55000.0, 1112.0,55000.0, 1112.0, 210000.0, 30.0]
     r: [400, 400, 7.5, 7.5]
 
     lqr10:
