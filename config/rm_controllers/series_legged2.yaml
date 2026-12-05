@@ -35,8 +35,8 @@ controllers:
       pitch:
         joint: "pitch_joint"
         #2/28 p from 0.45 to 0.5 and i form 7 to 10 is all accaptable
-        pid: { p: 0.6, i: 18, d: 0.0, i_clamp_max: 0.2, i_clamp_min: -0.2, antiwindup: true, publish_state: true }
-        pid_pos: { p: 24.0, i: 0, d: 0.0, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true }
+        pid: { p: 1.3, i: 22.0, d: 0.0, i_clamp_max: 0.2, i_clamp_min: -0.2, antiwindup: true, publish_state: true }
+        pid_pos: { p: 30.0, i: 0, d: 0.0, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true }
         k_v: 1.0
         accel: 40.0
     delay: 0.03
@@ -125,11 +125,11 @@ controllers:
       link_gravity_mass: [0.6359, 0.6359] # Multiplies hip specific acceleration, not constant m*g.
       effort_delay: 0.001 # Verified default MuJoCo callback timing; not a hardware calibration.
       acceleration_delay: 0.001
-      filter_tau: 0.004 # Common world-z load/inertia filter; provisional evaluation values below.
+      filter_tau: 0.006 # Common world-z load/inertia filter; provisional evaluation values below.
       airborne_force: 15.0
-      contact_force: 30.0
+      contact_force: 35.0
       airborne_dwell: 0.010
-      contact_dwell: 0.010
+      contact_dwell: 0.012
     velocity_estimator:
       max_prediction_time: 0.05 # Maximum validity without an IMU acceleration update.
       velocity_process_density: 0.02 # Velocity diffusion q_v, m^2/s^3; Qvv += q_v*dt.
@@ -150,15 +150,12 @@ controllers:
     twist_angular: 0.5233
     max_odom_vel: 10.0
     timeout: 0.1
-    raw_yaw_feedforward_k: -0.15
-    pid_follow: { p: 1.75, i: 0, d: 0.3, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true }
-    pid_block_error: { p: 0, i: 0, d: 0.0, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true }
+    pid_follow: { p: 3, i: 0, d: 0.3, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true }
     twist_covariance_diagonal: [ 0.001, 0.001, 0.001, 0.001, 0.001, 0.001 ]
 
     # BipedalController
     pid_theta_diff: {p: 400.0, i: 0.0, d: 3.5, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true}
     pid_yaw_vel: {p: 0.7, i: 4.0, d: 0.0, i_clamp_max: 1.5, i_clamp_min: -1.5, antiwindup: true, publish_state: true}
-    pid_wheel_vel_diff: {p: 0.25, i: 0.0, d: 0.0, i_clamp_max: 0.1, i_clamp_min: -0.1, antiwindup: true, publish_state: true}
     recovery_leg_speed: 5.0  # Original Recover mechanical target, rad/s.
     # 5-phase slim real-robot jump parameters (internal phase/filter constants live in jump.cpp).
     jump:
@@ -166,37 +163,45 @@ controllers:
       cooldown: 2.0
 
       # Jump leg-length targets [m], measured from the virtual hip to the wheel center.
-      preload_length: 0.12 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
-      thrust_length: 0.25  # DRIVE extension cutoff; axial thrust uses a force profile.
+      preload_length: 0.13 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
+      thrust_length: 0.29  # DRIVE extension cutoff; axial thrust uses a force profile.
       tuck_length: 0.12    # AIRBORNE tuck target, independent of PRELOAD.
       air_extend: 0.25     # AIRBORNE extension target before landing.
 
-      thrust_force: 350.0
+      thrust_force: 400.0
+      drive_force_ramp: 0.015
       drive_kp: 28.0
-      drive_kd: 3.5
-      drive_pitch_target: 0.08
-      drive_rate_target: 0.35
-      theta_eq_launch_max: 0.11
-      preload_tilt_wait_max: 0.8
+      drive_kd: 5.5
+      drive_pitch_target: 0.0
+      drive_rate_target: 0.0
+      theta_eq_launch_max: 0.18
+      preload_tilt_wait_max: 1.2
       cone_exit_angle: 0.27
-      air_extend_start: 0.135
+      release_time: 0.025
+      min_air_time: 0.06
+      air_tuck_time: 0.13
+      air_extend_start: 0.17
       air_extend_time: 0.17
       air_kp: 850.0
       air_kd: 42.0
-      air_theta: 0.1
+      air_theta: 0.03
+      air_theta_vel_gain: 0.03
+      air_theta_time: 0.18
       air_theta_kp: 6.0
       air_theta_kd: 0.8
       air_body_kd: 1.8
+      air_wheel_kp: 0.12
+      landing_hold: 0.05
       landing_v_hold: 0.08
       landing_v_blend: 0.25
       landing_kp_init: 1050.0
-      landing_kd: 190.0
+      landing_kd: 120.0
       landing_shrink_time: 0.55
       landing_pitch_kd: 4.0
     down5cmStairPitchThreshold: 0.1
     down5cmStairThetaThreshold: 0.2
-    pid_left_leg: { p: 700.0, i: 80., d: 55.0, i_clamp_max: 10.0, i_clamp_min: -10.0, antiwindup: true, publish_state: true }
-    pid_right_leg: { p: 700.0, i: 80., d: 55.0, i_clamp_max: 10.0, i_clamp_min: -10.0, antiwindup: true, publish_state: true }
+    pid_left_leg: { p: 1000.0, i: 400.0, d: 80.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
+    pid_right_leg: { p: 1000.0, i: 400.0, d: 80.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
     pid_roll: { p: 1500.0, i: 0, d: 35., i_clamp_max: 30.0, i_clamp_min: -30.0, antiwindup: true, publish_state: true }
     pid_left_leg_theta: { p: 45.0, i: 0., d: 5., i_clamp_max: 2.0, i_clamp_min: -2.0, antiwindup: true, publish_state: true }
     pid_right_leg_theta: { p: 45.0, i: 0., d: 5., i_clamp_max: 2.0, i_clamp_min: -2.0, antiwindup: true, publish_state: true }
@@ -208,8 +213,8 @@ controllers:
     pid_left_leg_stand_up: { p: 800.0, i: 0.0, d: 35.0, i_clamp_max: 20.0, i_clamp_min: -20.0, antiwindup: true, publish_state: true }
     pid_right_leg_stand_up: { p: 800.0, i: 0.0, d: 35.0, i_clamp_max: 20.0, i_clamp_min: -20.0, antiwindup: true, publish_state: true }
 
-    # 125 N/leg + 10 N integral limit = 135 N/leg static balance (~19 kg chassis + legs).
-    gravity_force: 125
+    # Real-robot bag static balance midpoint ~85-93 N/leg across 0.17-0.25 m.
+    gravity_force: 90
     # use in gazebo
     # gravity_force: 87.54
     default_leg_length: 0.12
