@@ -125,9 +125,13 @@ controllers:
       accel_gain_rate: 0.24 # 1/s, matches upstream gainAccel=0.0003 at 800 Hz.
       accel_error_low: 0.3 # |norm(a)-g|/g ramp start.
       accel_error_high: 0.5 # |norm(a)-g|/g cutoff.
+      accel_gate_filter_tau: 0.4 # s, slow LPF on accel_error gate to avoid periodic gate-chopping negative damping.
       yaw_accel_gate_low: 2.0 # rad/s^2, rejects spin-up/down tangential accel.
       yaw_accel_gate_high: 5.0 # rad/s^2.
       yaw_accel_filter_tau: 0.02 # s, causal LPF for yaw angular acceleration.
+      spin_rate_low: 3.0 # rad/s, |yaw_rate| where high-spin accel gain reduction starts.
+      spin_rate_high: 8.0 # rad/s, |yaw_rate| where high-spin accel gain reaches spin_gain_scale.
+      spin_gain_scale: 0.10 # High-spin accel gain multiplier (0.24 -> 0.024 1/s at steady RAW).
     velocity_estimator:
       velocity_process_density: 0.02 # Velocity diffusion q_v, m^2/s^3; Qvv += q_v*dt.
       jerk_density: 10.0 # White jerk spectral density, m^2/s^5.
@@ -166,7 +170,7 @@ controllers:
     down5cmStairThetaThreshold: 0.2
     pid_left_leg: { p: 800.0, i: 80., d: 40.0, i_clamp_max: 10.0, i_clamp_min: -10.0, antiwindup: true, publish_state: true }
     pid_right_leg: { p: 800.0, i: 80., d: 40.0, i_clamp_max: 10.0, i_clamp_min: -10.0, antiwindup: true, publish_state: true }
-    pid_roll: { p: 1200.0, i: 0, d: 30.0, i_clamp_max: 30.0, i_clamp_min: -30.0, antiwindup: true, publish_state: true }
+    pid_roll: { p: 1200.0, i: 200.0, d: 30.0, i_clamp_max: 20.0, i_clamp_min: -20.0, antiwindup: true, publish_state: true }
     pid_left_leg_theta: { p: 45.0, i: 0., d: 5., i_clamp_max: 2.0, i_clamp_min: -2.0, antiwindup: true, publish_state: true }
     pid_right_leg_theta: { p: 45.0, i: 0., d: 5., i_clamp_max: 2.0, i_clamp_min: -2.0, antiwindup: true, publish_state: true }
     pid_left_leg_theta_vel: { p: 6.0, i: 3.0, d: 0., i_clamp_max: 10.0, i_clamp_min: -10.0, antiwindup: true, publish_state: true }
@@ -207,8 +211,8 @@ controllers:
       body:
         mass: 19
         pitch_inertia: 0.38
-        com_distance: 0.0082
-        com_angle: +0.219
+        com_distance: 0.0114
+        com_angle: +0.791
         # com_distance: 0.05
         # com_angle: +0.31
       yaw_inertia: 0.5282
@@ -274,7 +278,7 @@ controllers:
         - -0.00010851
         - 0.00005580
 
-    M: 12
+    M: 19
     # 轮子半径
     wheel_radius: 0.06
     # 轮距
