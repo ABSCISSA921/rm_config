@@ -163,45 +163,45 @@ controllers:
       cooldown: 2.0
 
       # Jump leg-length targets [m], measured from the virtual hip to the wheel center.
-      preload_length: 0.115 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
+      preload_length: 0.118 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
       thrust_length: 0.305  # DRIVE extension cutoff; axial thrust uses a force profile.
       tuck_length: 0.11     # AIRBORNE tuck target, independent of PRELOAD.
       air_extend: 0.25      # AIRBORNE extension target before landing.
 
-      thrust_force: 520.0
+      thrust_force: 550.0
       drive_force_ramp: 0.008
-      drive_kp: 36.0
-      drive_kd: 5.0
+      drive_kp: 32.0
+      drive_kd: 4.5
       drive_pitch_target: 0.0
-      drive_rate_target: 0.0
+      drive_rate_target: 0.05
       theta_eq_launch_max: 0.16
       preload_tilt_wait_max: 1.2
       cone_exit_angle: 0.36
-      release_time: 0.008
+      release_time: 0.015
       min_air_time: 0.06
-      air_tuck_time: 0.16
-      air_extend_start: 0.21
-      air_extend_time: 0.15
+      air_tuck_time: 0.13
+      air_extend_start: 0.40
+      air_extend_time: 0.13
       air_kp: 1300.0
       air_kd: 48.0
-      air_theta: -0.05
-      air_theta_vel_gain: 0.055
+      air_theta: 0.0
+      air_theta_vel_gain: 0.065
       air_theta_time: 0.18
       air_theta_kp: 10.0
       air_theta_kd: 0.9
       air_body_kd: 1.2
       air_wheel_kp: 0.12
-      landing_hold: 0.05
+      landing_hold: 0.06
       landing_v_hold: 0.08
       landing_v_blend: 0.25
-      landing_kp_init: 1050.0
-      landing_kd: 165.0
+      landing_kp_init: 1300.0
+      landing_kd: 175.0
       landing_shrink_time: 0.55
       landing_pitch_kd: 6.0
     down5cmStairPitchThreshold: 0.1
     down5cmStairThetaThreshold: 0.2
-    pid_left_leg: { p: 1000.0, i: 400.0, d: 80.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
-    pid_right_leg: { p: 1000.0, i: 400.0, d: 80.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
+    pid_left_leg: { p: 1400.0, i: 1500.0, d: 115.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
+    pid_right_leg: { p: 1400.0, i: 1500.0, d: 115.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
     pid_roll: { p: 1500.0, i: 0, d: 35., i_clamp_max: 30.0, i_clamp_min: -30.0, antiwindup: true, publish_state: true }
     pid_left_leg_theta: { p: 45.0, i: 0., d: 5., i_clamp_max: 2.0, i_clamp_min: -2.0, antiwindup: true, publish_state: true }
     pid_right_leg_theta: { p: 45.0, i: 0., d: 5., i_clamp_max: 2.0, i_clamp_min: -2.0, antiwindup: true, publish_state: true }
