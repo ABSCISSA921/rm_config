@@ -163,41 +163,41 @@ controllers:
       cooldown: 2.0
 
       # Jump leg-length targets [m], measured from the virtual hip to the wheel center.
-      preload_length: 0.13 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
-      thrust_length: 0.29  # DRIVE extension cutoff; axial thrust uses a force profile.
-      tuck_length: 0.12    # AIRBORNE tuck target, independent of PRELOAD.
-      air_extend: 0.25     # AIRBORNE extension target before landing.
+      preload_length: 0.115 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
+      thrust_length: 0.305  # DRIVE extension cutoff; axial thrust uses a force profile.
+      tuck_length: 0.11     # AIRBORNE tuck target, independent of PRELOAD.
+      air_extend: 0.25      # AIRBORNE extension target before landing.
 
-      thrust_force: 400.0
-      drive_force_ramp: 0.015
-      drive_kp: 28.0
-      drive_kd: 5.5
+      thrust_force: 520.0
+      drive_force_ramp: 0.008
+      drive_kp: 36.0
+      drive_kd: 5.0
       drive_pitch_target: 0.0
       drive_rate_target: 0.0
-      theta_eq_launch_max: 0.18
+      theta_eq_launch_max: 0.16
       preload_tilt_wait_max: 1.2
-      cone_exit_angle: 0.27
-      release_time: 0.025
+      cone_exit_angle: 0.36
+      release_time: 0.008
       min_air_time: 0.06
-      air_tuck_time: 0.13
-      air_extend_start: 0.17
-      air_extend_time: 0.17
-      air_kp: 850.0
-      air_kd: 42.0
-      air_theta: 0.03
-      air_theta_vel_gain: 0.03
+      air_tuck_time: 0.16
+      air_extend_start: 0.21
+      air_extend_time: 0.15
+      air_kp: 1300.0
+      air_kd: 48.0
+      air_theta: -0.05
+      air_theta_vel_gain: 0.055
       air_theta_time: 0.18
-      air_theta_kp: 6.0
-      air_theta_kd: 0.8
-      air_body_kd: 1.8
+      air_theta_kp: 10.0
+      air_theta_kd: 0.9
+      air_body_kd: 1.2
       air_wheel_kp: 0.12
       landing_hold: 0.05
       landing_v_hold: 0.08
       landing_v_blend: 0.25
       landing_kp_init: 1050.0
-      landing_kd: 120.0
+      landing_kd: 165.0
       landing_shrink_time: 0.55
-      landing_pitch_kd: 4.0
+      landing_pitch_kd: 6.0
     down5cmStairPitchThreshold: 0.1
     down5cmStairThetaThreshold: 0.2
     pid_left_leg: { p: 1000.0, i: 400.0, d: 80.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
