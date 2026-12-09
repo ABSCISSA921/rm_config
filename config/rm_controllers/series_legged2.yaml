@@ -157,9 +157,8 @@ controllers:
     pid_theta_diff: {p: 400.0, i: 0.0, d: 3.5, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true}
     pid_yaw_vel: {p: 0.7, i: 4.0, d: 0.0, i_clamp_max: 1.5, i_clamp_min: -1.5, antiwindup: true, publish_state: true}
     recovery_leg_speed: 5.0  # Original Recover mechanical target, rad/s.
-    # 5-phase slim real-robot jump parameters (internal phase/filter constants live in jump.cpp).
+    # 5-phase bipedal jump parameters (all keys required; internal constants live in jump.cpp).
     jump:
-      enabled: true
       cooldown: 2.0
 
       # Jump leg-length targets [m], measured from the virtual hip to the wheel center.
