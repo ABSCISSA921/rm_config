@@ -127,7 +127,7 @@ controllers:
       acceleration_delay: 0.001
       filter_tau: 0.006 # Common world-z load/inertia filter; provisional evaluation values below.
       airborne_force: 15.0
-      contact_force: 35.0
+      contact_force: 50.0
       airborne_dwell: 0.010
       contact_dwell: 0.012
     velocity_estimator:
@@ -176,10 +176,10 @@ controllers:
       theta_eq_launch_max: 0.16
       preload_tilt_wait_max: 1.2
       cone_exit_angle: 0.36
-      release_time: 0.015
+      release_time: 0.009
       min_air_time: 0.06
-      air_tuck_time: 0.13
-      air_extend_start: 0.40
+      air_tuck_time: 0.155
+      air_extend_start: 0.20
       air_extend_time: 0.13
       air_kp: 1300.0
       air_kd: 48.0
@@ -188,7 +188,7 @@ controllers:
       air_theta_time: 0.18
       air_theta_kp: 10.0
       air_theta_kd: 0.9
-      air_body_kd: 1.2
+      air_body_kd: 1.8
       air_wheel_kp: 0.12
       landing_hold: 0.06
       landing_v_hold: 0.08
