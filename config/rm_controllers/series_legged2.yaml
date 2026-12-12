@@ -165,37 +165,45 @@ controllers:
       preload_length: 0.118 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
       thrust_length: 0.305  # DRIVE extension cutoff; axial thrust uses a force profile.
       tuck_length: 0.11     # AIRBORNE tuck target, independent of PRELOAD.
-      air_extend: 0.25      # AIRBORNE extension target before landing.
+      air_extend: 0.22     # AIRBORNE extension target before landing, paired with air_extend_time.
 
       thrust_force: 550.0
       drive_force_ramp: 0.008
       drive_kp: 32.0
       drive_kd: 4.5
+      drive_momentum_gain: 14.0    # 1/s, wheel correction from body and leg angular errors in DRIVE
       drive_pitch_target: 0.0
       drive_rate_target: 0.05
-      theta_eq_launch_max: 0.16
-      preload_tilt_wait_max: 1.2
+      # One plan per request. No minimum squat time or subsequent settling wait.
+      preload_max_time: 0.100       # s, simultaneous squat and posture adjustment, maximum 100 ms
+      preload_speed: 0.18           # m/s, mean retraction speed over the full preload horizon
+      preload_angle_deadband: 0.040 # rad, time allocation only
+      launch_theta_bias: 0.008      # rad, common world leg-angle trim
+      launch_coast_offset: 0.035    # rad above the equilibrium angle when preserving momentum
+      launch_velocity_gain: 0.24    # rad/(m/s), wheel midpoint speed minus requested speed
+      launch_pitch_gain: 4.25       # rad/rad, compensate nose-down pitch
+      theta_eq_launch_max: 0.16     # rad, command weighting scale and per-leg handover envelope
       cone_exit_angle: 0.36
-      release_time: 0.009
+      release_time: 0.007          # s, blend from the last allocated axial force
       min_air_time: 0.06
       air_tuck_time: 0.155
       air_extend_start: 0.20
-      air_extend_time: 0.13
+      air_extend_time: 0.19  # s, extend to the same landing length with lower peak acceleration
       air_kp: 1300.0
       air_kd: 48.0
       air_theta: 0.0
-      air_theta_vel_gain: 0.065
+      air_theta_vel_gain: 0.020    # rad/(m/s), forward wheel placement in world coordinates
       air_theta_time: 0.18
-      air_theta_kp: 10.0
-      air_theta_kd: 0.9
-      air_body_kd: 1.8
+      air_theta_kp: 18.0
+      air_theta_kd: 1.1           # world leg-rate damping, including the extension phase
+      air_body_kd: 1.6
       air_wheel_kp: 0.12
-      landing_hold: 0.06
+      landing_hold: 0.01
       landing_v_hold: 0.08
       landing_v_blend: 0.25
       landing_kp_init: 1300.0
       landing_kd: 175.0
-      landing_shrink_time: 0.55
+      landing_shrink_time: 0.65   # s, return to the ordinary leg length after landing_hold
       landing_pitch_kd: 6.0
     down5cmStairPitchThreshold: 0.1
     down5cmStairThetaThreshold: 0.2
