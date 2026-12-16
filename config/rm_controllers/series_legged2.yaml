@@ -178,10 +178,11 @@ controllers:
       preload_max_time: 0.100       # s, simultaneous squat and posture adjustment, maximum 100 ms
       preload_speed: 0.18           # m/s, mean retraction speed over the full preload horizon
       preload_angle_deadband: 0.040 # rad, time allocation only
-      launch_theta_bias: 0.008      # rad, common world leg-angle trim
-      launch_coast_offset: 0.035    # rad above the equilibrium angle when preserving momentum
-      launch_velocity_gain: 0.24    # rad/(m/s), wheel midpoint speed minus requested speed
-      launch_pitch_gain: 4.25       # rad/rad, compensate nose-down pitch
+      launch_theta_bias: 0.008      # rad, world leg-angle trim for moving jumps
+      launch_coast_offset: 0.035    # rad, coast reference relative to equilibrium before sweep correction
+      launch_sweep_gain: 0.22       # rad/rad, initial leg offset compensation on forward acceleration
+      launch_velocity_gain: 0.24    # rad/(m/s), oppose hip drift at rest, use wheel speed error in motion
+      launch_pitch_gain: 4.25       # rad/rad, nose-down correction for moving jumps
       theta_eq_launch_max: 0.16     # rad, command weighting scale and per-leg handover envelope
       cone_exit_angle: 0.36
       release_time: 0.007          # s, blend from the last allocated axial force
