@@ -210,7 +210,7 @@ controllers:
       min_air_time: 0.06             # Minimum confirmed flight time before touchdown detection [s].
       tuck_length: 0.112             # AIRBORNE tuck leg-length target, independent of PRELOAD [m].
       air_tuck_time: 0.175           # AIRBORNE smoothStep tuck duration [s].
-      air_extend: 0.305              # AIRBORNE pre-landing extension target [m], independent of DRIVE cutoff.
+      air_extend: 0.310              # AIRBORNE pre-landing extension target [m], independent of DRIVE cutoff.
       air_extend_start: 0.25         # Confirmed air time to start extending toward air_extend [s].
       air_extend_time: 0.165         # AIRBORNE smoothStep extension duration [s].
       air_kp: 2000.0                 # AIRBORNE leg-length proportional gain [N/m].
