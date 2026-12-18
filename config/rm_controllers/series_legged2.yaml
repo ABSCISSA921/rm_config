@@ -122,6 +122,7 @@ controllers:
     attitude_estimator:
       enabled: true # Post-sensor complementary attitude filter in base_link frame.
       accel_gain_rate: 0.24 # 1/s, matches upstream gainAccel=0.0003 at 800 Hz.
+      horizontal_accel_scale: 1.25 # m/s^2, horizontal specific force at half attitude correction gain.
       accel_error_low: 0.3 # |norm(a)-g|/g ramp start.
       accel_error_high: 0.5 # |norm(a)-g|/g cutoff.
       accel_gate_filter_tau: 0.4 # s, slow LPF on accel_error gate to avoid periodic gate-chopping negative damping.
@@ -179,25 +180,26 @@ controllers:
       # Switch & cadence (1)
       cooldown: 2.0                  # Minimum time after returning to IDLE before next jump [s].
 
-      # Takeoff: PRELOAD -> DRIVE (20)
+      # Takeoff: PRELOAD -> DRIVE (21)
       preload_length: 0.118          # PRELOAD nominal retraction target for the existing leg PIDs [m].
       thrust_length: 0.305           # DRIVE extension cutoff target; axial thrust uses a force profile [m].
       thrust_force: 550.0            # DRIVE peak axial thrust force before friction-cone capping [N].
       drive_force_ramp: 0.008        # DRIVE axial thrust smoothStep ramp duration [s].
-      drive_kp: 50.0                 # DRIVE body pitch proportional gain [N*m/rad].
-      drive_kd: 4.5                  # DRIVE body pitch rate damping gain [N*m*s/rad].
+      drive_kp: 35.0                 # DRIVE body pitch proportional gain [N*m/rad].
+      drive_kd: 6.5                  # DRIVE body pitch rate damping gain [N*m*s/rad].
       drive_momentum_gain: 14.0      # DRIVE wheel correction from body and leg angular momentum error [1/s].
       drive_pitch_target: 0.0        # DRIVE target body pitch angle [rad].
-      drive_rate_target: 0.05        # DRIVE target body pitch rate [rad/s].
+      drive_rate_target: 0.55        # DRIVE target body pitch rate [rad/s].
       preload_max_time: 0.100        # Maximum simultaneous squat and posture adjustment time, at most 0.100 s [s].
       preload_speed: 0.225           # Mean retraction speed over the full preload horizon [m/s].
       preload_tracking_kp: 2000.0    # Extra leg stiffness ramped in over the full preload horizon [N/m].
       preload_angle_deadband: 0.040  # Leg-angle deadband used only for time allocation [rad].
-      launch_theta_bias: 0.008       # World leg-angle trim for moving jumps [rad].
-      launch_coast_offset: 0.035     # Coasting reference relative to equilibrium before sweep correction [rad].
-      launch_sweep_gain: 0.28        # Initial leg offset compensation on forward acceleration [rad/rad].
-      launch_velocity_gain: 0.24     # Hip drift correction at rest and wheel-speed error gain in motion [rad/(m/s)].
-      launch_pitch_gain: 4.25        # Correction for body pitch in moving jumps [rad/rad].
+      launch_theta_bias: 0.035       # Tracking offset from length-scheduled equilibrium [rad].
+      launch_rest_offset: 0.008      # Stationary trim relative to equilibrium before hip drift correction [rad].
+      launch_coast_offset: 0.045     # Offset from equilibrium while matching hip momentum [rad].
+      launch_sweep_gain: 0.025       # Fraction of forward leg sweep retained during acceleration [rad/rad].
+      launch_velocity_gain: 0.24     # Weight wheel speed error and correct hip drift at rest [rad/(m/s)].
+      launch_pitch_gain: 0.15        # Tracking correction from measured body pitch [rad/rad].
       theta_eq_launch_max: 0.16      # Command weighting scale and per-leg handover limit from equilibrium [rad].
       cone_exit_angle: 0.36          # DRIVE max virtual-leg angle abort threshold [rad].
 
@@ -206,9 +208,9 @@ controllers:
       min_air_time: 0.06             # Minimum confirmed flight time before touchdown detection [s].
       tuck_length: 0.112             # AIRBORNE tuck leg-length target, independent of PRELOAD [m].
       air_tuck_time: 0.175           # AIRBORNE smoothStep tuck duration [s].
-      air_extend: 0.22               # AIRBORNE pre-landing extension target [m].
-      air_extend_start: 0.20         # Confirmed air time to start extending toward air_extend [s].
-      air_extend_time: 0.19          # AIRBORNE smoothStep extension duration [s].
+      air_extend: 0.305              # AIRBORNE pre-landing extension target [m], independent of DRIVE cutoff.
+      air_extend_start: 0.25         # Confirmed air time to start extending toward air_extend [s].
+      air_extend_time: 0.165         # AIRBORNE smoothStep extension duration [s].
       air_kp: 2000.0                 # AIRBORNE leg-length proportional gain [N/m].
       air_kd: 48.0                   # AIRBORNE leg-length damping [N*s/m], tuck braking rate is 2 * air_kp / air_kd.
       air_theta: 0.0                 # AIRBORNE nominal world leg-angle target [rad].
@@ -221,17 +223,17 @@ controllers:
 
       # Landing: touchdown hold & recovery (8)
       landing_hold: 0.01             # Time to blend touchdown pitch control into LQR before retraction [s].
-      landing_v_hold: 0.08           # Post-touchdown hold duration tracking KF velocity before blending [s].
-      landing_v_blend: 0.25          # Duration to blend v_ref from KF velocity back to command [s].
+      landing_v_hold: 0.02           # Track KF velocity for this long after touchdown [s].
+      landing_v_blend: 0.16          # Duration to blend v_ref from KF velocity back to command [s].
       landing_kp_init: 1300.0        # Initial LANDING leg-length stiffness before blending to Normal Kp [N/m].
-      landing_kd: 175.0              # Initial LANDING leg-length damping before blending to Normal Kd [N*s/m].
-      landing_shrink_time: 0.65      # Duration to smoothly return leg length to ordinary target [s].
+      landing_kd: 225.0              # Initial LANDING damping on leg-length rate error [N*s/m].
+      landing_shrink_time: 0.65      # Quintic return to ordinary leg length after the touchdown hold [s].
       landing_pitch_kp: 32.0         # Pitch stiffness at touchdown before LQR takes over [N*m/rad].
       landing_pitch_kd: 6.0          # Extra LANDING pitch-rate damping decaying with landing blend [N*m*s/rad].
     down5cmStairPitchThreshold: 0.1
     down5cmStairThetaThreshold: 0.2
-    pid_left_leg: { p: 800.0, i: 80., d: 40.0, i_clamp_max: 10.0, i_clamp_min: -10.0, antiwindup: true, publish_state: true }
-    pid_right_leg: { p: 800.0, i: 80., d: 40.0, i_clamp_max: 10.0, i_clamp_min: -10.0, antiwindup: true, publish_state: true }
+    pid_left_leg: { p: 1100.0, i: 1200.0, d: 115.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
+    pid_right_leg: { p: 1100.0, i: 1200.0, d: 115.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
     pid_roll: { p: 1200.0, i: 200.0, d: 30.0, i_clamp_max: 20.0, i_clamp_min: -20.0, antiwindup: true, publish_state: true }
     pid_left_leg_theta: { p: 45.0, i: 0., d: 5., i_clamp_max: 2.0, i_clamp_min: -2.0, antiwindup: true, publish_state: true }
     pid_right_leg_theta: { p: 45.0, i: 0., d: 5., i_clamp_max: 2.0, i_clamp_min: -2.0, antiwindup: true, publish_state: true }
@@ -262,7 +264,7 @@ controllers:
     # X10 retains wheel-midpoint s/v. Q_s/Q_v below weight base_link outputs through C_B.
     # Remaining weights regulate yaw, virtual-leg internal modes and body pitch.
     # U4: Tw_L,Tw_R,Tp_L,Tp_R (Nm).
-    q: [3400.0, 18000.0, 52800.0, 5120.0, 55000.0, 1112.0,55000.0, 1112.0, 210000.0, 30.0]
+    q: [3400.0, 9000.0, 52800.0, 5120.0, 55000.0, 1112.0,55000.0, 1112.0, 210000.0, 30.0]
     r: [400, 400, 7.5, 7.5]
 
     lqr10:
