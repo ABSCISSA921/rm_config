@@ -164,34 +164,35 @@ controllers:
       # Jump leg-length targets [m], measured from the virtual hip to the wheel center.
       preload_length: 0.118 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
       thrust_length: 0.305  # DRIVE extension cutoff; axial thrust uses a force profile.
-      tuck_length: 0.11     # AIRBORNE tuck target, independent of PRELOAD.
+      tuck_length: 0.112    # AIRBORNE tuck target, independent of PRELOAD.
       air_extend: 0.22     # AIRBORNE extension target before landing, paired with air_extend_time.
 
       thrust_force: 550.0
       drive_force_ramp: 0.008
-      drive_kp: 32.0
+      drive_kp: 50.0
       drive_kd: 4.5
       drive_momentum_gain: 14.0    # 1/s, wheel correction from body and leg angular errors in DRIVE
       drive_pitch_target: 0.0
       drive_rate_target: 0.05
       # One plan per request. No minimum squat time or subsequent settling wait.
       preload_max_time: 0.100       # s, simultaneous squat and posture adjustment, maximum 100 ms
-      preload_speed: 0.18           # m/s, mean retraction speed over the full preload horizon
+      preload_speed: 0.225          # m/s, mean retraction speed over the full preload horizon
+      preload_tracking_kp: 2000.0   # N/m, added linearly to the leg P gains over the full horizon
       preload_angle_deadband: 0.040 # rad, time allocation only
       launch_theta_bias: 0.008      # rad, world leg-angle trim for moving jumps
       launch_coast_offset: 0.035    # rad, coast reference relative to equilibrium before sweep correction
-      launch_sweep_gain: 0.22       # rad/rad, initial leg offset compensation on forward acceleration
+      launch_sweep_gain: 0.28       # rad/rad, initial leg offset compensation on forward acceleration
       launch_velocity_gain: 0.24    # rad/(m/s), oppose hip drift at rest, use wheel speed error in motion
       launch_pitch_gain: 4.25       # rad/rad, nose-down correction for moving jumps
       theta_eq_launch_max: 0.16     # rad, command weighting scale and per-leg handover envelope
       cone_exit_angle: 0.36
-      release_time: 0.007          # s, blend from the last allocated axial force
+      release_time: 0.0055         # s, blend from the last allocated axial force
       min_air_time: 0.06
-      air_tuck_time: 0.155
+      air_tuck_time: 0.175
       air_extend_start: 0.20
       air_extend_time: 0.19  # s, extend to the same landing length with lower peak acceleration
-      air_kp: 1300.0
-      air_kd: 48.0
+      air_kp: 2000.0               # N/m, tuck and extension tracking
+      air_kd: 48.0                 # N s/m, tuck braking rate is 2 * air_kp / air_kd
       air_theta: 0.0
       air_theta_vel_gain: 0.020    # rad/(m/s), forward wheel placement in world coordinates
       air_theta_time: 0.18
@@ -205,6 +206,7 @@ controllers:
       landing_kp_init: 1300.0
       landing_kd: 175.0
       landing_shrink_time: 0.65   # s, return to the ordinary leg length after landing_hold
+      landing_pitch_kp: 32.0       # Pitch stiffness at touchdown before LQR takes over
       landing_pitch_kd: 6.0
     down5cmStairPitchThreshold: 0.1
     down5cmStairThetaThreshold: 0.2
