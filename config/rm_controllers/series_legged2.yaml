@@ -175,7 +175,7 @@ controllers:
     pid_yaw_vel: {p: 0.7, i: 4.0, d: 0.0, i_clamp_max: 1.5, i_clamp_min: -1.5, antiwindup: true, publish_state: true}
     pid_wheel_vel_diff: {p: 0.25, i: 0.0, d: 0.0, i_clamp_max: 0.1, i_clamp_min: -0.1, antiwindup: true, publish_state: true}
     recovery_leg_speed: 5.0  # Original Recover mechanical target, rad/s.
-    # 5-phase bipedal jump parameters (all 45 keys required; internal constants live in jump.cpp).
+    # Five-phase jump. All fields declared in JumpParams::fields() are required.
     jump:
       # Switch & cadence (1)
       cooldown: 2.0                  # Minimum time after returning to IDLE before next jump [s].
@@ -226,10 +226,10 @@ controllers:
       # Landing: touchdown hold & recovery (8)
       landing_hold: 0.01             # Time to blend touchdown pitch control into LQR before retraction [s].
       landing_v_hold: 0.02           # Track KF velocity for this long after touchdown [s].
-      landing_v_blend: 0.16          # Duration to blend v_ref from KF velocity back to command [s].
+      landing_v_blend: 0.20          # Duration to blend v_ref from KF velocity back to command [s].
       landing_kp_init: 1300.0        # Initial LANDING leg-length stiffness before blending to Normal Kp [N/m].
       landing_kd: 225.0              # Initial LANDING damping on leg-length rate error [N*s/m].
-      landing_shrink_time: 0.65      # Quintic return to ordinary leg length after the touchdown hold [s].
+      landing_shrink_time: 0.65      # Quintic return to the posture-adjusted length after touchdown [s].
       landing_pitch_kp: 32.0         # Pitch stiffness at touchdown before LQR takes over [N*m/rad].
       landing_pitch_kd: 6.0          # Extra LANDING pitch-rate damping decaying with landing blend [N*m*s/rad].
     down5cmStairPitchThreshold: 0.1
