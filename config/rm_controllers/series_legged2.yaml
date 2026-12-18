@@ -157,46 +157,50 @@ controllers:
     pid_theta_diff: {p: 400.0, i: 0.0, d: 3.5, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true}
     pid_yaw_vel: {p: 0.7, i: 4.0, d: 0.0, i_clamp_max: 1.5, i_clamp_min: -1.5, antiwindup: true, publish_state: true}
     recovery_leg_speed: 5.0  # Original Recover mechanical target, rad/s.
-    # 5-phase bipedal jump parameters (all keys required; internal constants live in jump.cpp).
+    # 5-phase bipedal jump parameters (all 35 keys required; internal constants live in jump.cpp).
     jump:
-      cooldown: 2.0
+      # Switch & cadence (1)
+      cooldown: 2.0               # Minimum time after returning to IDLE before next jump [s].
 
-      # Jump leg-length targets [m], measured from the virtual hip to the wheel center.
-      preload_length: 0.118 # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg.
-      thrust_length: 0.305  # DRIVE extension cutoff; axial thrust uses a force profile.
-      tuck_length: 0.11     # AIRBORNE tuck target, independent of PRELOAD.
-      air_extend: 0.25      # AIRBORNE extension target before landing.
+      # Takeoff (11): PRELOAD -> DRIVE
+      preload_length: 0.118       # PRELOAD nominal retraction target; uses pid_left_leg / pid_right_leg [m].
+      thrust_length: 0.305        # DRIVE extension cutoff target; axial thrust uses a force profile [m].
+      thrust_force: 550.0         # DRIVE peak axial thrust force before friction-cone capping [N].
+      drive_force_ramp: 0.008     # DRIVE axial thrust smoothStep ramp duration [s].
+      drive_kp: 32.0              # DRIVE body pitch proportional gain [N*m/rad].
+      drive_kd: 4.5               # DRIVE body pitch rate damping gain [N*m*s/rad].
+      drive_pitch_target: 0.0     # DRIVE target body pitch angle [rad].
+      drive_rate_target: 0.05     # DRIVE target body pitch rate [rad/s].
+      theta_eq_launch_max: 0.16   # Max virtual-leg deviation from equilibrium to admit DRIVE [rad].
+      preload_tilt_wait_max: 1.2  # Max PRELOAD wait time before safe cancellation to LANDING [s].
+      cone_exit_angle: 0.36       # DRIVE max virtual-leg angle abort threshold [rad].
 
-      thrust_force: 550.0
-      drive_force_ramp: 0.008
-      drive_kp: 32.0
-      drive_kd: 4.5
-      drive_pitch_target: 0.0
-      drive_rate_target: 0.05
-      theta_eq_launch_max: 0.16
-      preload_tilt_wait_max: 1.2
-      cone_exit_angle: 0.36
-      release_time: 0.015
-      min_air_time: 0.06
-      air_tuck_time: 0.13
-      air_extend_start: 0.40
-      air_extend_time: 0.13
-      air_kp: 1300.0
-      air_kd: 48.0
-      air_theta: 0.0
-      air_theta_vel_gain: 0.065
-      air_theta_time: 0.18
-      air_theta_kp: 10.0
-      air_theta_kd: 0.9
-      air_body_kd: 1.2
-      air_wheel_kp: 0.12
-      landing_hold: 0.06
-      landing_v_hold: 0.08
-      landing_v_blend: 0.25
-      landing_kp_init: 1300.0
-      landing_kd: 175.0
-      landing_shrink_time: 0.55
-      landing_pitch_kd: 6.0
+      # Airborne (16): release -> tuck -> extend
+      release_time: 0.015         # Initial AIRBORNE force/wheel-torque unload ramp duration [s].
+      min_air_time: 0.06          # Minimum confirmed flight time before touchdown detection [s].
+      tuck_length: 0.11           # AIRBORNE tuck leg-length target, independent of PRELOAD [m].
+      air_tuck_time: 0.13         # AIRBORNE smoothStep tuck duration [s].
+      air_extend: 0.25            # AIRBORNE pre-landing extension target [m].
+      air_extend_start: 0.40      # Confirmed air time to start extending toward air_extend [s].
+      air_extend_time: 0.13       # AIRBORNE smoothStep extension duration [s].
+      air_kp: 1300.0              # AIRBORNE leg-length proportional gain [N/m].
+      air_kd: 48.0                # AIRBORNE leg-length damping gain [N*s/m].
+      air_theta: 0.0              # AIRBORNE nominal world leg-angle target [rad].
+      air_theta_vel_gain: 0.065   # AIRBORNE Raibert velocity-to-leg-angle feed-forward gain [rad/(m/s)].
+      air_theta_time: 0.18        # AIRBORNE leg-angle target transition duration [s].
+      air_theta_kp: 10.0          # AIRBORNE mechanical leg-angle proportional gain [N*m/rad].
+      air_theta_kd: 0.9           # AIRBORNE mechanical leg-angle damping gain [N*m*s/rad].
+      air_body_kd: 1.2            # AIRBORNE body pitch-rate damping gain on hip torque [N*m*s/rad].
+      air_wheel_kp: 0.12          # AIRBORNE wheel velocity matching gain [N*m/(rad/s)].
+
+      # Landing (7): touchdown hold & recovery
+      landing_hold: 0.06          # Post-touchdown hold duration before retracting and enabling LQR Tp [s].
+      landing_v_hold: 0.08        # Post-touchdown hold duration tracking KF velocity before blending [s].
+      landing_v_blend: 0.25       # Duration to blend v_ref from KF velocity back to command [s].
+      landing_kp_init: 1300.0     # Initial LANDING leg-length stiffness before blending to Normal Kp [N/m].
+      landing_kd: 175.0           # Initial LANDING leg-length damping before blending to Normal Kd [N*s/m].
+      landing_shrink_time: 0.55   # Duration to smoothly return leg length to ordinary target [s].
+      landing_pitch_kd: 6.0       # Extra LANDING pitch-rate damping decaying with landing blend [N*m*s/rad].
     down5cmStairPitchThreshold: 0.1
     down5cmStairThetaThreshold: 0.2
     pid_left_leg: { p: 1400.0, i: 1500.0, d: 115.0, i_clamp_max: 50.0, i_clamp_min: -50.0, antiwindup: true, publish_state: true }
