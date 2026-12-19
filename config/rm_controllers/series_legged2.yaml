@@ -197,9 +197,9 @@ controllers:
       launch_theta_bias: 0.035       # Tracking offset from length-scheduled equilibrium [rad].
       launch_rest_offset: 0.008      # Stationary trim relative to equilibrium before hip drift correction [rad].
       launch_rate_preview: 0.150     # Common world leg-rate preview for the moving reference [s], no extra dwell.
-      launch_coast_offset: 0.045     # Offset from equilibrium while matching hip momentum [rad].
-      launch_lag_angle: 0.015        # Coasting trim opposing command minus hip speed, at large speed gaps [rad].
-      launch_sweep_gain: 0.025       # Fraction of forward leg sweep retained during acceleration [rad/rad].
+      launch_coast_offset: 0.030     # Offset from equilibrium while matching hip momentum [rad].
+      launch_lag_angle: 0.030        # Coasting trim opposing command minus hip speed, at large speed gaps [rad].
+      launch_sweep_gain: 0.010       # Fraction of forward leg sweep retained during acceleration [rad/rad].
       launch_velocity_gain: 0.24     # Weight wheel speed error and correct hip drift at rest [rad/(m/s)].
       launch_pitch_gain: 0.15        # Tracking correction from measured body pitch [rad/rad].
       theta_eq_launch_max: 0.16      # Command weighting scale and per-leg handover limit from equilibrium [rad].
