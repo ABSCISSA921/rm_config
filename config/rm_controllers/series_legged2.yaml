@@ -182,7 +182,7 @@ controllers:
 
       # Takeoff: PRELOAD -> DRIVE (23)
       preload_length: 0.118          # PRELOAD nominal retraction target for the existing leg PIDs [m].
-      thrust_length: 0.305           # DRIVE extension cutoff target; axial thrust uses a force profile [m].
+      thrust_length: 0.299           # DRIVE extension cutoff target; axial thrust uses a force profile [m].
       thrust_force: 550.0            # DRIVE peak axial thrust force before friction-cone capping [N].
       drive_force_ramp: 0.008        # DRIVE axial thrust smoothStep ramp duration [s].
       drive_kp: 35.0                 # DRIVE body pitch proportional gain [N*m/rad].
@@ -196,7 +196,7 @@ controllers:
       preload_angle_deadband: 0.040  # Leg-angle deadband used only for time allocation [rad].
       launch_theta_bias: 0.035       # Tracking offset from length-scheduled equilibrium [rad].
       launch_rest_offset: 0.008      # Stationary trim relative to equilibrium before hip drift correction [rad].
-      launch_rate_preview: 0.150     # Common world leg-rate preview for the moving reference [s], no extra dwell.
+      launch_rate_preview: 0.080     # Common world leg-rate preview for the moving reference [s], no extra dwell.
       launch_coast_offset: 0.030     # Offset from equilibrium while matching hip momentum [rad].
       launch_lag_angle: 0.030        # Coasting trim opposing command minus hip speed, at large speed gaps [rad].
       launch_sweep_gain: 0.010       # Fraction of forward leg sweep retained during acceleration [rad/rad].
@@ -228,8 +228,8 @@ controllers:
       landing_v_hold: 0.02           # Track KF velocity for this long after touchdown [s].
       landing_v_blend: 0.20          # Duration to blend v_ref from KF velocity back to command [s].
       landing_kp_init: 1300.0        # Initial LANDING leg-length stiffness before blending to Normal Kp [N/m].
-      landing_kd: 225.0              # Initial LANDING damping on leg-length rate error [N*s/m].
-      landing_shrink_time: 0.65      # Quintic return to the posture-adjusted length after touchdown [s].
+      landing_kd: 190.0              # Initial LANDING damping on leg-length rate error [N*s/m].
+      landing_shrink_time: 0.65      # Quintic return to the commanded ordinary leg length after touchdown [s].
       landing_pitch_kp: 32.0         # Pitch stiffness at touchdown before LQR takes over [N*m/rad].
       landing_pitch_kd: 6.0          # Extra LANDING pitch-rate damping decaying with landing blend [N*m*s/rad].
     down5cmStairPitchThreshold: 0.1
