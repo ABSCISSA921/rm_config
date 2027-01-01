@@ -157,10 +157,13 @@ controllers:
     pid_theta_diff: {p: 400.0, i: 0.0, d: 3.5, i_max: 0.0, i_min: 0.0, antiwindup: true, publish_state: true}
     pid_yaw_vel: {p: 0.7, i: 4.0, d: 0.0, i_clamp_max: 1.5, i_clamp_min: -1.5, antiwindup: true, publish_state: true}
     recovery_leg_speed: 5.0  # Original Recover mechanical target, rad/s.
-    # 5-phase bipedal jump parameters (all 45 keys required; internal constants live in jump.cpp).
+    # 5-phase bipedal jump parameters (all 48 keys required; internal constants live in jump.cpp).
     jump:
-      # Switch & cadence (1)
+      # Switch & cadence (4)
       cooldown: 2.0                  # Minimum time after returning to IDLE before next jump [s].
+      use_laser: true                # Gate jump launch with /rm_ecat_hw/laser mean distance and dwell.
+      laser_trigger_distance: 0.75    # Maximum left/right mean laser distance to trigger a jump [m].
+      laser_trigger_dwell: 0.010     # Minimum continuous duration below laser_trigger_distance before launch [s].
 
       # Takeoff: PRELOAD -> DRIVE (20)
       preload_length: 0.118          # PRELOAD nominal retraction target for the existing leg PIDs [m].

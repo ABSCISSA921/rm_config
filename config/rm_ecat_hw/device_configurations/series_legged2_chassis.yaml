@@ -34,3 +34,10 @@ can_motors:
     TMAX: 18
     PMAX: 12.566
     VMAX: 45
+laser:
+  - name: "left_laser"
+    id: 0
+    mode: false
+  - name: "right_laser"
+    id: 1
+    mode: false
